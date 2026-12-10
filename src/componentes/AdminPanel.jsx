@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import PantallaCocina from './PantallaCocina'
@@ -10,7 +10,6 @@ import ModalNuevoPedido from './ModalNuevoPedido'
 import ModalGestionarProductos from './ModalGestionarProductos'
 
 import { supabase } from '../supabase'
-import { predecirTiempo } from '../services/mistral'
 import { puede } from '../services/permisos'
 import useNotificacionSonido from '../hooks/useNotificacionSonido'
 import ModalConfigurarMesas from './ModalConfigurarMesas'
@@ -19,7 +18,6 @@ import ModalEquipo from './ModalEquipo'
 import ModalConfiguracionComercio from './ModalConfiguracionComercio'
 import ModalLlamadas from './ModalLlamadas'
 const DELAY_ENTREGADO_MS = 8000
-const AI_TIME_PREDICTION_ENABLED = import.meta.env.VITE_ENABLE_AI_TIME_PREDICTION === 'true'
 
 export default function AdminPanel() {
   const { comercio_slug } = useParams()
@@ -40,7 +38,6 @@ export default function AdminPanel() {
   const [llamadas, setLlamadas] = useState([])
   const [mesasActivas, setMesasActivas] = useState([])
   const [solicitudesMesa, setSolicitudesMesa] = useState([])
-  const prediccionesEnVueloRef = useRef(new Set())
 
   useNotificacionSonido(pedidos)
 
@@ -52,34 +49,12 @@ export default function AdminPanel() {
     if (!puede(rol, 'verDashboard') && vista === 'dashboard') setVista('cocina')
   }, [rol, vista])
 
-  const calcularPrediccion = useCallback(async (pedido) => {
+  const calcularPrediccion = useCallback((pedido) => {
     if (pedido.estado !== 'pendiente') return
     if (tiemposEstimados[pedido.id]) return
-    if (prediccionesEnVueloRef.current.has(pedido.id)) return
 
-    if (!AI_TIME_PREDICTION_ENABLED) {
-      setTiemposEstimados((prev) => ({ ...prev, [pedido.id]: 5 }))
-      return
-    }
-
-    prediccionesEnVueloRef.current.add(pedido.id)
-
-    try {
-      const productos = pedido.productos || []
-      const totalItems = productos.reduce((sum, p) => sum + (p.cantidad ?? 1), 0)
-      const hora = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
-      const activos = pedidos.filter((p) => p.estado === 'pendiente' || p.estado === 'preparando').length
-
-      const estimado = await predecirTiempo(productos, totalItems, hora, activos)
-      if (estimado) {
-        setTiemposEstimados((prev) => ({ ...prev, [pedido.id]: estimado }))
-      }
-    } catch (error) {
-      console.error('Error prediciendo tiempo:', error)
-    } finally {
-      prediccionesEnVueloRef.current.delete(pedido.id)
-    }
-  }, [pedidos, tiemposEstimados])
+    setTiemposEstimados((prev) => ({ ...prev, [pedido.id]: 5 }))
+  }, [tiemposEstimados])
 
   useEffect(() => {
     let activo = true

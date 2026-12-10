@@ -4,14 +4,12 @@ import {
   BarChart3,
   TrendingUp,
   DollarSign,
-  Sparkles,
   Coffee,
   ShoppingBag,
   Loader2,
   Package,
 } from "lucide-react";
 import { supabase } from "../supabase";
-import { generarInsights } from "../services/mistral";
 
 function StatCard({ icon: Icon, label, value, subtitle, color, delay }) {
   return (
@@ -210,9 +208,7 @@ function BarraHorizontal({ label, value, maxValue, color, delay }) {
 
 export default function Dashboard({ comercioId }) {
   const [stats, setStats] = useState(null);
-  const [insights, setInsights] = useState(null);
   const [cargando, setCargando] = useState(true);
-  const [cargandoInsights, setCargandoInsights] = useState(false);
   const [metrica, setMetrica] = useState("pedidos");
 
   useEffect(() => {
@@ -348,24 +344,6 @@ export default function Dashboard({ comercioId }) {
       });
 
       setCargando(false);
-
-      // Generar insights con IA
-      setCargandoInsights(true);
-      const insightsTexto = await generarInsights({
-        pedidosTotales: pedidosHoy.length,
-        masVendido: productosOrdenados[0]?.[0] || "N/A",
-        masVendidoVeces: productosOrdenados[0]?.[1] || 0,
-        tiempoPromedio: "~5",
-        totalFacturado,
-        ticketPromedio: ticketPromedio,
-        pedidosPorHora:
-          Object.entries(pedidosPorHora)
-            .filter(([, v]) => v > 0)
-            .map(([k, v]) => `${k}h: ${v}`)
-            .join(", ") || "Sin datos",
-      });
-      setInsights(insightsTexto);
-      setCargandoInsights(false);
     }
 
     cargarDatos();
@@ -547,58 +525,6 @@ export default function Dashboard({ comercioId }) {
         </motion.div>
       </div>
 
-      {/* Insights de IA */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-        className="bg-white rounded-2xl border border-marca p-5"
-      >
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-purple-100/80 border border-purple-200/60 flex items-center justify-center text-purple-500">
-            <Sparkles size={16} strokeWidth={1.5} />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-[#3D2B1F]">Insights de IA</h3>
-            <p className="text-[10px] text-[#8B7A6A]/60">
-              Análisis del día basado en datos
-            </p>
-          </div>
-        </div>
-        {cargandoInsights ? (
-          <div className="flex items-center justify-center gap-2 py-8 text-purple-500/60">
-            <Loader2 size={16} className="animate-spin" />
-            <span className="text-sm">Analizando datos...</span>
-          </div>
-        ) : insights ? (
-          <div className="space-y-2">
-            {insights
-              .split("\n")
-              .filter(Boolean)
-              .map((linea, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.8 + i * 0.1 }}
-                  className="flex items-start gap-3 px-3.5 py-2.5 rounded-xl bg-[#FAF7F2]/80 border border-[#E8DDD2]/60"
-                >
-                  <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-500 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {i + 1}
-                  </span>
-                  <p className="text-sm text-[#3D2B1F] leading-relaxed">
-                    {linea}
-                  </p>
-                </motion.div>
-              ))}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-2 py-8 text-[#8B7A6A]/40">
-            <Sparkles size={24} strokeWidth={1} />
-            <p className="text-xs">No se pudieron generar insights</p>
-          </div>
-        )}
-      </motion.div>
     </div>
   );
 }
