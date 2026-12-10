@@ -19,8 +19,6 @@ import ModalEquipo from './ModalEquipo'
 import ModalConfiguracionComercio from './ModalConfiguracionComercio'
 import ModalLlamadas from './ModalLlamadas'
 const DELAY_ENTREGADO_MS = 8000
-
-const DELAY_CANCELADO_MS = 2000
 const AI_TIME_PREDICTION_ENABLED = import.meta.env.VITE_ENABLE_AI_TIME_PREDICTION === 'true'
 
 export default function AdminPanel() {
@@ -133,6 +131,7 @@ export default function AdminPanel() {
         .select('*, mesas(numero_mesa)')
         .eq('comercio_id', comercio.id)
         .neq('estado', 'archivado')
+        .neq('estado', 'cancelado')
         .order('creado_at', { ascending: false })
 
       if (!activo) return
@@ -314,7 +313,7 @@ export default function AdminPanel() {
               calcularPrediccion(nuevoPedido)
             }
           } else if (payload.eventType === 'UPDATE') {
-            if (payload.new.estado === 'archivado') {
+            if (payload.new.estado === 'archivado' || payload.new.estado === 'cancelado') {
               setPedidos((prev) => prev.filter((ped) => ped.id !== payload.new.id))
               setTiemposEstimados((prev) => {
                 const next = { ...prev }
@@ -350,7 +349,7 @@ export default function AdminPanel() {
   useEffect(() => {
     const timers = new Map()
     for (const pedido of pedidos) {
-      if (pedido.estado !== 'entregado' && pedido.estado !== 'cancelado') continue
+      if (pedido.estado !== 'entregado') continue
       const idPedido = pedido.id
       timers.set(
         idPedido,
@@ -362,7 +361,7 @@ export default function AdminPanel() {
             return next
           })
           supabase.from('pedidos').update({ estado: 'archivado' }).eq('id', idPedido)
-        }, pedido.estado === 'cancelado' ? DELAY_CANCELADO_MS : DELAY_ENTREGADO_MS),
+        }, DELAY_ENTREGADO_MS),
       )
     }
     return () => {
@@ -403,20 +402,26 @@ export default function AdminPanel() {
   }, [])
 
   const handleCancelar = useCallback(async (idPedido, motivo = '') => {
-    setPedidos((prev) =>
-      prev.map((p) =>
-        p.id === idPedido ? { ...p, estado: 'cancelado', motivoCancelacion: motivo } : p
-      )
-    )
-    setTiemposEstimados((prev) => {
-      const next = { ...prev }
-      delete next[idPedido]
-      return next
-    })
-    await supabase
-      .from('pedidos')
-      .update({ estado: 'cancelado', motivo_cancelacion: motivo || null })
-      .eq('id', idPedido)
+    try {
+      const { error } = await supabase
+        .from('pedidos')
+        .update({ estado: 'cancelado', motivo_cancelacion: motivo || null })
+        .eq('id', idPedido)
+        .select('id')
+        .single()
+
+      if (error) throw error
+
+      setPedidos((prev) => prev.filter((p) => p.id !== idPedido))
+      setTiemposEstimados((prev) => {
+        const next = { ...prev }
+        delete next[idPedido]
+        return next
+      })
+    } catch (error) {
+      console.error('Error al cancelar pedido:', error)
+      window.alert(error?.message || 'No se pudo cancelar el pedido.')
+    }
   }, [])
 
   const handleCrearPedido = useCallback(async (pedido) => {
@@ -528,7 +533,7 @@ export default function AdminPanel() {
       onAbrirQR={abrirModalQR}
         vista={vista}
         onChangeVista={setVista}
-        pedidosActivos={pedidos.length}
+        pedidosActivos={pedidos.filter((p) => p.estado !== 'cancelado' && p.estado !== 'archivado').length}
         enPreparacion={pedidos.filter(p => p.estado === 'preparando').length}
         entregados={pedidos.filter(p => p.estado === 'entregado').length}
         onNuevoPedido={() => setModalAbierto(true)}

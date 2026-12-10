@@ -5,10 +5,12 @@ import FiltrosEstado from './FiltrosEstado'
 function PantallaCocina({ pedidos, tiemposTranscurridos, tiemposEstimados, onPreparar, onEntregar, onEliminar, onCancelar, puedeCancelar }) {
   const [filtro, setFiltro] = useState('todos')
 
-  const pedidosFiltrados = pedidos.filter((p) => {
-    if (filtro === 'todos') return true
-    return p.estado === filtro
-  })
+  const pedidosFiltrados = pedidos
+    .filter((p) => p.estado !== 'cancelado' && p.estado !== 'archivado')
+    .filter((p) => {
+      if (filtro === 'todos') return true
+      return p.estado === filtro
+    })
 
   const pedidosOrdenados = [...pedidosFiltrados].sort((a, b) => {
     const ta = tiemposTranscurridos[a.id] ?? 0
