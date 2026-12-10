@@ -55,10 +55,7 @@ function MesaSVG({
   tiemposTranscurridos,
   mesaActiva,
   mesaEsperanda,
-  solicitudId,
   mesaId,
-  onAceptarMesa,
-  onRechazarMesa,
   onCerrarMesa,
   onClick,
   onDragStart,
@@ -157,7 +154,7 @@ function MesaSVG({
         </>
       )}
 
-      {(mesaEsperanda || mesaActiva) && (
+      {mesaActiva && (
         <foreignObject
           x={-W / 2 + 10}
           y={H / 2 - 62}
@@ -176,57 +173,19 @@ function MesaSVG({
               overflow: 'hidden',
             }}
           >
-            {mesaEsperanda && (
-              <>
-                <button
-                  type="button"
-                  title="Verificar presencia y aceptar mesa"
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onAceptarMesa?.(solicitudId)
-                  }}
-                  style={{
-                    ...buttonStyle,
-                    background: '#D97706',
-                    borderColor: '#D97706',
-                    color: '#FFFFFF',
-                  }}
-                >
-                  Aceptar
-                </button>
-                <button
-                  type="button"
-                  title="Rechazar mesa"
-                  onMouseDown={(e) => e.stopPropagation()}
-                  onTouchStart={(e) => e.stopPropagation()}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onRechazarMesa?.(solicitudId)
-                  }}
-                  style={buttonStyle}
-                >
-                  Rechazar
-                </button>
-              </>
-            )}
-
-            {mesaActiva && (
-              <button
-                type="button"
-                title="Cerrar mesa"
-                onMouseDown={(e) => e.stopPropagation()}
-                onTouchStart={(e) => e.stopPropagation()}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onCerrarMesa?.(mesaId)
-                }}
-                style={buttonStyle}
-              >
-                Cerrar
-              </button>
-            )}
+            <button
+              type="button"
+              title="Cerrar mesa"
+              onMouseDown={(e) => e.stopPropagation()}
+              onTouchStart={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation()
+                onCerrarMesa?.(mesaId)
+              }}
+              style={buttonStyle}
+            >
+              Cerrar
+            </button>
           </div>
         </foreignObject>
       )}
@@ -406,6 +365,103 @@ function VistaSala({
         </details>
       </div>
 
+      {(mesasEsperando || []).length > 0 && (
+        <section
+          aria-label="Mesas esperando a ser aceptadas"
+          style={{
+            width: '100%',
+            flexShrink: 0,
+            marginBottom: 8,
+            padding: '10px 12px',
+            background: '#FFFBEB',
+            border: '1.5px solid #F59E0B',
+            borderRadius: 12,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+          }}
+        >
+          {(mesasEsperando || []).map((solicitud) => (
+            <div
+              key={solicitud.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 12,
+                flexWrap: 'wrap',
+              }}
+            >
+              <span
+                style={{
+                  flex: '1 1 180px',
+                  minWidth: 0,
+                  color: '#1F2937',
+                  fontSize: 14,
+                  fontWeight: 600,
+                  lineHeight: 1.3,
+                  overflowWrap: 'break-word',
+                }}
+              >
+                Mesa {solicitud.numero_mesa} esperando a ser aceptada
+              </span>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
+                  gap: 8,
+                  flexWrap: 'wrap',
+                  flexShrink: 0,
+                }}
+              >
+                <button
+                  type="button"
+                  title="Verificar presencia y aceptar mesa"
+                  onClick={() => onAceptarMesa?.(solicitud.id)}
+                  style={{
+                    minHeight: 34,
+                    padding: '7px 14px',
+                    border: '1px solid #D97706',
+                    borderRadius: 8,
+                    background: '#D97706',
+                    color: '#FFFFFF',
+                    cursor: 'pointer',
+                    fontSize: 14,
+                    fontWeight: 600,
+                    lineHeight: 1.1,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Aceptar
+                </button>
+                <button
+                  type="button"
+                  title="Rechazar mesa"
+                  onClick={() => onRechazarMesa?.(solicitud.id)}
+                  style={{
+                    minHeight: 34,
+                    padding: '7px 14px',
+                    border: '1px solid rgba(61,43,31,0.18)',
+                    borderRadius: 8,
+                    background: '#FFFFFF',
+                    color: '#3D2B1F',
+                    cursor: 'pointer',
+                    fontSize: 14,
+                    fontWeight: 600,
+                    lineHeight: 1.1,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Rechazar
+                </button>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
       <div style={{ width: '100%', aspectRatio: `${VIEW_W} / ${VIEW_H}`, minHeight: 0, background: '#FDF6EC', borderRadius: 20, border: '1.5px solid #D9C8B0', overflow: 'hidden', position: 'relative' }}>
         <svg ref={svgRef} viewBox={`-4 -4 ${VIEW_W} ${VIEW_H}`} width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style={{ display: 'block' }}
           onMouseMove={handleMouseMove}
@@ -429,10 +485,7 @@ function VistaSala({
                 tiemposTranscurridos={tiemposTranscurridos}
                 mesaActiva={mesasActivasSet.has(numeroMesa)}
                 mesaEsperanda={Boolean(solicitud)}
-                solicitudId={solicitud?.id}
                 mesaId={sesion?.mesa_id || solicitud?.mesa_id}
-                onAceptarMesa={onAceptarMesa}
-                onRechazarMesa={onRechazarMesa}
                 onCerrarMesa={onCerrarMesa}
                 onClick={setMesaSeleccionada}
                 onDragStart={handleDragStart}
