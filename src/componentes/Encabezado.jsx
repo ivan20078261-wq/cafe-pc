@@ -29,7 +29,7 @@ function Reloj() {
   }, []);
 
   return (
-    <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-[#E8DDD2] shadow-sm">
+    <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-marca shadow-sm">
       <Timer size={14} strokeWidth={1.5} className="text-[#8B7A6A]" />
       <span className="text-[#3D2B1F] text-sm font-semibold tabular-nums">
         {hora.toLocaleTimeString("es-AR", {
@@ -76,15 +76,17 @@ function Encabezado({
   onAbrirCategorias,
   onAbrirLlamadas,
   llamadasPendientes = 0,
+  mesasEsperando = 0,
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const menuRef = useRef(null);
 
   const vistasVisibles = vistas.filter((v) =>
-    (ACCESO_VISTAS[v.key] || []).includes(rol)
+    (ACCESO_VISTAS[v.key] || []).includes(rol),
   );
   const puedeGestionar = rol === "dueno";
   const puedeCrearPedido = rol === "dueno" || rol === "cajero";
+  const colorMarca = usuario?.comercios?.color_primario || "#C4A882";
 
   useEffect(() => {
     function handleClickFuera(e) {
@@ -97,15 +99,48 @@ function Encabezado({
   }, [menuAbierto]);
 
   const itemsMenu = [
-    puedeGestionar && { key: "qr", label: "QR mesas", icon: QrCode, onClick: onAbrirQR },
-    puedeGestionar && { key: "categorias", label: "Categorías", icon: LayoutGrid, onClick: onAbrirCategorias },
-    puedeGestionar && { key: "equipo", label: "Equipo", icon: Users, onClick: onAbrirEquipo },
-    puedeGestionar && { key: "config", label: "Configuración", icon: Settings, onClick: onAbrirConfiguracion },
-    puedeGestionar && { key: "menu", label: "Gestionar menú", icon: Package, onClick: onGestionarProductos },
+    puedeGestionar && {
+      key: "qr",
+      label: "QR mesas",
+      icon: QrCode,
+      onClick: onAbrirQR,
+    },
+    puedeGestionar && {
+      key: "categorias",
+      label: "Categorías",
+      icon: LayoutGrid,
+      onClick: onAbrirCategorias,
+    },
+    puedeGestionar && {
+      key: "equipo",
+      label: "Equipo",
+      icon: Users,
+      onClick: onAbrirEquipo,
+    },
+    puedeGestionar && {
+      key: "config",
+      label: "Configuración",
+      icon: Settings,
+      onClick: onAbrirConfiguracion,
+    },
+    puedeGestionar && {
+      key: "menu",
+      label: "Gestionar menú",
+      icon: Package,
+      onClick: onGestionarProductos,
+    },
   ].filter(Boolean);
 
   return (
-    <header className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[#E8DDD2] bg-white/80 backdrop-blur-md">
+    <header className="relative z-40 flex items-center justify-between gap-3 px-4 py-2.5 border-b border-marca bg-white/80 backdrop-blur-md">
+      {/* Franja de marca */}
+      <div
+        className="absolute inset-x-0 top-0 h-[3px] pointer-events-none"
+        style={{
+          background: `linear-gradient(90deg, ${colorMarca} 0%, ${colorMarca}cc 40%, ${colorMarca}00 100%)`,
+          boxShadow: `0 2px 10px ${colorMarca}40`,
+        }}
+      />
       {/* Marca */}
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 border border-amber-200/60 shrink-0">
@@ -115,12 +150,14 @@ function Encabezado({
           <h1 className="text-[#3D2B1F] text-sm font-bold leading-tight truncate">
             {comercioNombre || "Comercio"}
           </h1>
-          <p className="text-[#8B7A6A] text-[10px] leading-tight">Comandera Digital</p>
+          <p className="text-[#8B7A6A] text-[10px] leading-tight">
+            Comandera Digital
+          </p>
         </div>
       </div>
 
       {/* Vistas */}
-      <div className="flex items-center gap-1 bg-white rounded-lg p-1 border border-[#E8DDD2] shadow-sm">
+      <div className="flex items-center gap-1 bg-white rounded-lg p-1 border border-marca shadow-sm">
         {vistasVisibles.map((v) => {
           const Icono = v.icon;
           const activa = vista === v.key;
@@ -128,6 +165,11 @@ function Encabezado({
             <button
               key={v.key}
               onClick={() => onChangeVista(v.key)}
+              aria-label={
+                v.key === "sala" && mesasEsperando > 0
+                  ? `Sala, ${mesasEsperando} mesa${mesasEsperando === 1 ? "" : "s"} esperando`
+                  : v.label
+              }
               className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 activa
                   ? "bg-amber-600 text-white"
@@ -136,6 +178,14 @@ function Encabezado({
             >
               <Icono size={14} strokeWidth={1.5} />
               <span className="hidden sm:inline">{v.label}</span>
+              {v.key === "sala" && mesasEsperando > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="ml-1 inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white"
+                >
+                  {mesasEsperando}
+                </span>
+              )}
             </button>
           );
         })}
@@ -162,8 +212,12 @@ function Encabezado({
         )}
 
         {/* Pedidos activos */}
-        <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-[#E8DDD2] shadow-sm">
-          <ClipboardList size={14} strokeWidth={1.5} className="text-[#8B7A6A]" />
+        <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-marca shadow-sm">
+          <ClipboardList
+            size={14}
+            strokeWidth={1.5}
+            className="text-[#8B7A6A]"
+          />
           <span className="text-[#3D2B1F] text-xs font-semibold tabular-nums">
             {pedidosActivos}
           </span>
@@ -186,7 +240,7 @@ function Encabezado({
         {/* Llamadas */}
         <button
           onClick={onAbrirLlamadas}
-          className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E8DDD2] bg-white hover:bg-[#F5F0EB] text-[#8B7A6A] hover:text-[#3D2B1F] transition-colors cursor-pointer"
+          className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-marca bg-white hover:bg-[#F5F0EB] text-[#8B7A6A] hover:text-[#3D2B1F] transition-colors cursor-pointer"
           aria-label="Llamadas pendientes"
         >
           Llamadas
@@ -202,13 +256,17 @@ function Encabezado({
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setMenuAbierto((v) => !v)}
-              className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E8DDD2] bg-white hover:bg-[#F5F0EB] text-[#8B7A6A] hover:text-[#3D2B1F] transition-colors cursor-pointer"
+              className="flex items-center justify-center w-8 h-8 rounded-lg border border-marca bg-white hover:bg-[#F5F0EB] text-[#8B7A6A] hover:text-[#3D2B1F] transition-colors cursor-pointer"
               aria-label="Más opciones"
             >
-              {menuAbierto ? <X size={16} strokeWidth={1.5} /> : <MoreHorizontal size={16} strokeWidth={1.5} />}
+              {menuAbierto ? (
+                <X size={16} strokeWidth={1.5} />
+              ) : (
+                <MoreHorizontal size={16} strokeWidth={1.5} />
+              )}
             </button>
             {menuAbierto && (
-              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl border border-[#E8DDD2] shadow-lg py-1 z-50">
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl border border-marca shadow-lg py-1 z-50">
                 {itemsMenu.map((item) => {
                   const Icono = item.icon;
                   return (
@@ -220,7 +278,11 @@ function Encabezado({
                       }}
                       className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#3D2B1F] hover:bg-[#F5F0EB] transition-colors cursor-pointer"
                     >
-                      <Icono size={15} strokeWidth={1.5} className="text-[#8B7A6A]" />
+                      <Icono
+                        size={15}
+                        strokeWidth={1.5}
+                        className="text-[#8B7A6A]"
+                      />
                       {item.label}
                     </button>
                   );
@@ -245,7 +307,7 @@ function Encabezado({
         {/* Logout */}
         <button
           onClick={onLogout}
-          className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E8DDD2] bg-white hover:bg-red-50 text-[#8B7A6A] hover:text-red-600 transition-colors cursor-pointer"
+          className="flex items-center justify-center w-8 h-8 rounded-lg border border-marca bg-white hover:bg-red-50 text-[#8B7A6A] hover:text-red-600 transition-colors cursor-pointer"
           aria-label="Cerrar sesión"
           title="Cerrar sesión"
         >

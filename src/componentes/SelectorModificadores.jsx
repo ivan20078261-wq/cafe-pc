@@ -150,7 +150,7 @@ export default function SelectorModificadores({ productoId, onChange }) {
                       className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                         activo
                           ? 'bg-amber-600 text-white shadow-md shadow-amber-200'
-                          : 'bg-[#FAF7F2] text-[#3D2B1F] border border-[#E8DDD2] hover:border-amber-300'
+                          : 'bg-[#FAF7F2] text-[#3D2B1F] border border-marca hover:border-amber-300'
                       }`}
                     >
                       {op.nombre}
@@ -169,14 +169,14 @@ export default function SelectorModificadores({ productoId, onChange }) {
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer ${
                       activo
                         ? 'bg-amber-50 border-amber-300'
-                        : 'bg-[#FAF7F2] border-[#E8DDD2] hover:border-amber-300'
+                        : 'bg-[#FAF7F2] border-marca hover:border-amber-300'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={activo}
                       onChange={() => toggleOpcion(grupo.id, op.id, 'multi')}
-                      className="w-4 h-4 rounded border-[#E8DDD2] text-amber-600 focus:ring-amber-200"
+                      className="w-4 h-4 rounded border-marca text-amber-600 focus:ring-amber-200"
                     />
                     <span className="text-sm font-medium text-[#3D2B1F] flex-1">
                       {op.nombre}

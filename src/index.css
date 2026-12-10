@@ -25,6 +25,100 @@
   .print-hide {
     display: none !important;
   }
+
+  /* Ticket térmico de 58mm */
+  .ticket-print,
+  .ticket-print * {
+    visibility: visible;
+  }
+  .ticket-print {
+    position: static !important;
+    width: 58mm;
+    margin: 0 auto;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #000;
+    background: #fff;
+    padding: 4mm 3mm;
+  }
+  .ticket-print .ticket-header {
+    text-align: center;
+    margin-bottom: 3mm;
+  }
+  .ticket-print .ticket-local {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin: 0 0 1mm 0;
+  }
+  .ticket-print .ticket-mesa {
+    font-size: 10px;
+    font-weight: 600;
+    margin: 0;
+    color: #3D2B1F;
+  }
+  .ticket-print .ticket-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #666;
+    margin-bottom: 2mm;
+  }
+  .ticket-print .ticket-divider {
+    border-bottom: 1px solid #000;
+    margin: 1.5mm 0;
+  }
+  .ticket-print .ticket-items {
+    margin-bottom: 2mm;
+  }
+  .ticket-print .ticket-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 0.5mm;
+  }
+  .ticket-print .ticket-item-nombre {
+    flex: 1;
+  }
+  .ticket-print .ticket-item-cantidad {
+    text-align: right;
+    min-width: 12mm;
+  }
+  .ticket-print .ticket-item-subtotal {
+    text-align: right;
+    min-width: 14mm;
+    font-weight: 600;
+  }
+  .ticket-print .ticket-divider + .ticket-total {
+    border-top: 1px solid #000;
+    padding-top: 1mm;
+  }
+  .ticket-print .ticket-total {
+    text-align: right;
+    margin-bottom: 2mm;
+  }
+  .ticket-print .ticket-total-label {
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .ticket-print .ticket-total-valor {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .ticket-print .ticket-leyenda {
+    text-align: center;
+    font-size: 8px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.3px;
+    border-top: 1px solid #000;
+    padding-top: 1.5mm;
+  }
+}
+
+:root {
+  --color-marca: #C4A882;
 }
 
 body {
@@ -32,6 +126,10 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.border-marca {
+  border-color: var(--color-marca);
 }
 
 #root {

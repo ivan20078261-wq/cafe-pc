@@ -96,7 +96,7 @@ function AccionesPedido({ estado, puedeCancelar, onPreparar, onEntregar, onElimi
                 </button>
                 <button
                   onClick={() => { setConfirmandoCancelar(false); setMotivo('') }}
-                  className="px-3 py-2 rounded-lg border border-[#E8DDD2] bg-white text-[#8B7A6A] text-xs font-semibold hover:text-[#3D2B1F] transition-all cursor-pointer"
+                  className="px-3 py-2 rounded-lg border border-marca bg-white text-[#8B7A6A] text-xs font-semibold hover:text-[#3D2B1F] transition-all cursor-pointer"
                 >
                   Volver
                 </button>

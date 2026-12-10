@@ -33,7 +33,7 @@ export default function ComandaImpresion({ pedido, comercio, onCerrar }) {
         onClick={onCerrar}
       />
       <div className="absolute inset-0 flex items-center justify-center p-4 print-hide pointer-events-none">
-        <div className="pointer-events-auto bg-white rounded-2xl shadow-2xl border border-[#E8DDD2] p-6 max-w-xs text-center">
+        <div className="pointer-events-auto bg-white rounded-2xl shadow-2xl border border-marca p-6 max-w-xs text-center">
           <Printer size={32} strokeWidth={1.5} className="mx-auto text-amber-500 mb-2" />
           <h3 className="font-bold text-[#3D2B1F]">Comanda enviada a imprimir</h3>
           <p className="text-xs text-[#8B7A6A] mt-1">
@@ -63,6 +63,12 @@ export default function ComandaImpresion({ pedido, comercio, onCerrar }) {
         <p className="text-center font-bold tracking-widest border-y border-black py-1 my-2">
           COMENDA · MESA {pedido?.mesa}
         </p>
+
+        {pedido?.esAdicional && (
+          <p className="text-center font-bold tracking-widest border-b border-black pb-1 mb-1">
+            ADICIONAL{pedido?.ronda > 1 ? ` · RONDA ${pedido.ronda}` : ""}
+          </p>
+        )}
 
         <div className="mt-2">
           {(pedido?.productos || []).map((item, i) => (

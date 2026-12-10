@@ -59,7 +59,7 @@ function GrupoModificador({ grupo, onActualizar, onEliminar }) {
   }
 
   return (
-    <div className="rounded-xl border border-[#E8DDD2] bg-white overflow-hidden">
+    <div className="rounded-xl border border-marca bg-white overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 bg-[#FAF7F2]/50">
         <div className="flex items-center gap-2 min-w-0">
           <GripVertical size={14} className="text-[#DCCFC0] shrink-0" />
@@ -68,7 +68,7 @@ function GrupoModificador({ grupo, onActualizar, onEliminar }) {
               type="text"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
-              className="px-2 py-1 rounded-lg border border-[#E8DDD2] text-sm font-semibold text-[#3D2B1F] w-40"
+              className="px-2 py-1 rounded-lg border border-marca text-sm font-semibold text-[#3D2B1F] w-40"
               autoFocus
             />
           ) : (
@@ -89,7 +89,7 @@ function GrupoModificador({ grupo, onActualizar, onEliminar }) {
               <button onClick={guardarGrupo} className="px-3 py-1.5 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:bg-amber-500 cursor-pointer">
                 Guardar
               </button>
-              <button onClick={() => setEditando(false)} className="px-3 py-1.5 border border-[#E8DDD2] rounded-lg text-xs font-semibold text-[#8B7A6A] hover:text-[#3D2B1F] cursor-pointer">
+              <button onClick={() => setEditando(false)} className="px-3 py-1.5 border border-marca rounded-lg text-xs font-semibold text-[#8B7A6A] hover:text-[#3D2B1F] cursor-pointer">
                 Cancelar
               </button>
             </>
@@ -107,15 +107,15 @@ function GrupoModificador({ grupo, onActualizar, onEliminar }) {
       </div>
 
       {editando && (
-        <div className="px-4 py-2 border-b border-[#E8DDD2] flex items-center gap-4">
+        <div className="px-4 py-2 border-b border-marca flex items-center gap-4">
           <label className="flex items-center gap-2 text-xs text-[#8B7A6A]">
-            <select value={tipo} onChange={(e) => setTipo(e.target.value)} className="px-2 py-1 rounded-lg border border-[#E8DDD2] text-xs bg-white">
+            <select value={tipo} onChange={(e) => setTipo(e.target.value)} className="px-2 py-1 rounded-lg border border-marca text-xs bg-white">
               <option value="select">Elegir uno</option>
               <option value="multi">Varios</option>
             </select>
           </label>
           <label className="flex items-center gap-1.5 text-xs text-[#8B7A6A] cursor-pointer">
-            <input type="checkbox" checked={requerido} onChange={(e) => setRequerido(e.target.checked)} className="w-3.5 h-3.5 rounded border-[#E8DDD2] text-amber-600" />
+            <input type="checkbox" checked={requerido} onChange={(e) => setRequerido(e.target.checked)} className="w-3.5 h-3.5 rounded border-marca text-amber-600" />
             Requerido
           </label>
         </div>
@@ -145,7 +145,7 @@ function GrupoModificador({ grupo, onActualizar, onEliminar }) {
               value={nuevaOpcion}
               onChange={(e) => setNuevaOpcion(e.target.value)}
               placeholder="Nueva opción..."
-              className="flex-1 px-2 py-1.5 rounded-lg border border-[#E8DDD2] text-xs focus:outline-none focus:ring-1 focus:ring-amber-200"
+              className="flex-1 px-2 py-1.5 rounded-lg border border-marca text-xs focus:outline-none focus:ring-1 focus:ring-amber-200"
               onKeyDown={(e) => e.key === 'Enter' && agregarOpcion()}
             />
             <input
@@ -153,7 +153,7 @@ function GrupoModificador({ grupo, onActualizar, onEliminar }) {
               value={nuevoPrecio}
               onChange={(e) => setNuevoPrecio(e.target.value)}
               placeholder="$0"
-              className="w-16 px-2 py-1.5 rounded-lg border border-[#E8DDD2] text-xs focus:outline-none focus:ring-1 focus:ring-amber-200 text-right"
+              className="w-16 px-2 py-1.5 rounded-lg border border-marca text-xs focus:outline-none focus:ring-1 focus:ring-amber-200 text-right"
               onKeyDown={(e) => e.key === 'Enter' && agregarOpcion()}
             />
             <button onClick={agregarOpcion} className="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 hover:bg-amber-200 flex items-center justify-center cursor-pointer" disabled={!nuevaOpcion.trim()}>
@@ -230,9 +230,9 @@ export default function ModalGestionarModificadores({ abierto, onCerrar, comerci
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[600px] md:max-h-[90vh] z-50 bg-white rounded-2xl border border-[#E8DDD2] shadow-2xl flex flex-col overflow-hidden"
+            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[600px] md:max-h-[90vh] z-50 bg-white rounded-2xl border border-marca shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8DDD2] bg-gradient-to-r from-amber-50/50 to-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-marca bg-gradient-to-r from-amber-50/50 to-white">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-amber-100/80 border border-amber-200/60 flex items-center justify-center text-amber-600">
                   <Sparkles size={18} strokeWidth={1.5} />
@@ -248,7 +248,7 @@ export default function ModalGestionarModificadores({ abierto, onCerrar, comerci
               {!creando && (
                 <button
                   onClick={() => setCreando(true)}
-                  className="w-full py-3 rounded-xl border-2 border-dashed border-[#E8DDD2] text-sm font-semibold text-[#8B7A6A] hover:border-amber-300 hover:text-amber-600 hover:bg-amber-50/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 rounded-xl border-2 border-dashed border-marca text-sm font-semibold text-[#8B7A6A] hover:border-amber-300 hover:text-amber-600 hover:bg-amber-50/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Plus size={16} />
                   Agregar grupo de modificadores
@@ -256,23 +256,23 @@ export default function ModalGestionarModificadores({ abierto, onCerrar, comerci
               )}
 
               {creando && (
-                <div className="rounded-xl border border-[#E8DDD2] bg-[#FAF7F2]/50 p-4 space-y-3">
+                <div className="rounded-xl border border-marca bg-[#FAF7F2]/50 p-4 space-y-3">
                   <input
                     type="text"
                     value={nuevoNombre}
                     onChange={(e) => setNuevoNombre(e.target.value)}
                     placeholder="Nombre del grupo (ej: Tamaño, Tipo de leche, Extras...)"
-                    className="w-full px-3 py-2 rounded-lg border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                    className="w-full px-3 py-2 rounded-lg border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                     autoFocus
                     onKeyDown={(e) => e.key === 'Enter' && crearGrupo()}
                   />
                   <div className="flex items-center gap-4">
-                    <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value)} className="px-3 py-2 rounded-lg border border-[#E8DDD2] text-sm bg-white">
+                    <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value)} className="px-3 py-2 rounded-lg border border-marca text-sm bg-white">
                       <option value="select">Elegir uno</option>
                       <option value="multi">Seleccionar varios</option>
                     </select>
                     <label className="flex items-center gap-1.5 text-sm text-[#8B7A6A] cursor-pointer">
-                      <input type="checkbox" checked={nuevoRequerido} onChange={(e) => setNuevoRequerido(e.target.checked)} className="w-4 h-4 rounded border-[#E8DDD2] text-amber-600" />
+                      <input type="checkbox" checked={nuevoRequerido} onChange={(e) => setNuevoRequerido(e.target.checked)} className="w-4 h-4 rounded border-marca text-amber-600" />
                       Requerido
                     </label>
                   </div>
@@ -280,7 +280,7 @@ export default function ModalGestionarModificadores({ abierto, onCerrar, comerci
                     <button onClick={crearGrupo} disabled={!nuevoNombre.trim()} className="px-4 py-2 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
                       Crear grupo
                     </button>
-                    <button onClick={() => { setCreando(false); setNuevoNombre('') }} className="px-4 py-2 border border-[#E8DDD2] rounded-lg text-sm font-semibold text-[#8B7A6A] hover:text-[#3D2B1F] cursor-pointer">
+                    <button onClick={() => { setCreando(false); setNuevoNombre('') }} className="px-4 py-2 border border-marca rounded-lg text-sm font-semibold text-[#8B7A6A] hover:text-[#3D2B1F] cursor-pointer">
                       Cancelar
                     </button>
                   </div>
@@ -311,8 +311,8 @@ export default function ModalGestionarModificadores({ abierto, onCerrar, comerci
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-[#E8DDD2] bg-[#FAF7F2]/50">
-              <button onClick={onCerrar} className="px-4 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] transition-all cursor-pointer">
+            <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-marca bg-[#FAF7F2]/50">
+              <button onClick={onCerrar} className="px-4 py-2.5 rounded-xl border border-marca bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] transition-all cursor-pointer">
                 Cerrar
               </button>
             </div>

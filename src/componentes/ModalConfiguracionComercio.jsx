@@ -84,7 +84,7 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
         value={form?.[field] ?? ""}
         onChange={(e) => set(field, type === "number" ? Number(e.target.value) : e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-sm text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200"
+        className="w-full px-3 py-2.5 rounded-xl border border-marca bg-white text-sm text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200"
       />
     </label>
   );
@@ -106,9 +106,9 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[560px] md:max-h-[88vh] z-50 bg-white rounded-2xl border border-[#E8DDD2] shadow-2xl flex flex-col overflow-hidden"
+            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[560px] md:max-h-[88vh] z-50 bg-white rounded-2xl border border-marca shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8DDD2] bg-gradient-to-r from-amber-50/50 to-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-marca bg-gradient-to-r from-amber-50/50 to-white">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100/80 border border-amber-200/60 flex items-center justify-center text-amber-600">
                   <Store size={20} strokeWidth={1.5} />
@@ -129,7 +129,7 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
             <div className="flex-1 overflow-y-auto p-6 space-y-5">
               <div className="flex items-start gap-4">
                 <div
-                  className="w-20 h-20 rounded-2xl border border-[#E8DDD2] overflow-hidden flex items-center justify-center shrink-0"
+                  className="w-20 h-20 rounded-2xl border border-marca overflow-hidden flex items-center justify-center shrink-0"
                 >
                   {form.logo_url ? (
                     <img src={form.logo_url} alt="logo" className="w-full h-full object-cover" />
@@ -149,7 +149,7 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
                     type="button"
                     onClick={() => inputLogoRef.current?.click()}
                     disabled={subiendoLogo}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl border border-[#E8DDD2] bg-white text-sm text-[#8B7A6A] hover:bg-[#F5F0EB] disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl border border-marca bg-white text-sm text-[#8B7A6A] hover:bg-[#F5F0EB] disabled:opacity-50 cursor-pointer"
                   >
                     {subiendoLogo ? <Loader2 size={14} className="animate-spin" /> : <ImageIcon size={14} strokeWidth={1.5} />}
                     {form.logo_url ? "Cambiar logo" : "Subir logo"}
@@ -157,7 +157,7 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
                   <div className="flex items-center gap-2 text-xs text-[#8B7A6A]">
                     <input type="color" value={form.color_primario || "#2C1810"}
                       onChange={(e) => set("color_primario", e.target.value)}
-                      className="w-8 h-8 rounded-lg border border-[#E8DDD2] cursor-pointer" />
+                      className="w-8 h-8 rounded-lg border border-marca cursor-pointer" />
                     Color de marca
                   </div>
                 </div>
@@ -171,7 +171,7 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
                 <Input label="Dirección" field="direccion" />
                 <label className="block">
                   <span className="block text-xs font-semibold text-[#8B7A6A] mb-1 uppercase tracking-wider">Plan</span>
-                  <span className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#E8DDD2] bg-[#FAF7F2] text-sm text-[#8B7A6A] capitalize">
+                  <span className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-marca bg-[#FAF7F2] text-sm text-[#8B7A6A] capitalize">
                     {form.plan || "basic"}
                   </span>
                 </label>
@@ -183,11 +183,11 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
                   value={form.descripcion || ""}
                   onChange={(e) => set("descripcion", e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-sm text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200"
+                  className="w-full px-3 py-2.5 rounded-xl border border-marca bg-white text-sm text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200"
                 />
               </label>
 
-              <label className="flex items-center gap-3 p-3 rounded-xl border border-[#E8DDD2] bg-[#FAF7F2]/50 cursor-pointer">
+              <label className="flex items-center gap-3 p-3 rounded-xl border border-marca bg-[#FAF7F2]/50 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={!!form.activo}
@@ -199,7 +199,7 @@ export default function ModalConfiguracionComercio({ abierto, comercioId, onCerr
               </label>
             </div>
 
-            <div className="flex items-center justify-between px-6 py-4 border-t border-[#E8DDD2] bg-[#FAF7F2]/50">
+            <div className="flex items-center justify-between px-6 py-4 border-t border-marca bg-[#FAF7F2]/50">
               {guardado ? (
                 <span className="text-sm font-semibold text-emerald-600">{guardado}</span>
               ) : (

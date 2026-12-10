@@ -291,10 +291,10 @@ export default function ModalConfigurarMesas({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[580px] md:max-h-[90vh] z-50 bg-white rounded-2xl border border-[#E8DDD2] shadow-2xl flex flex-col overflow-hidden print:hidden"
+            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[580px] md:max-h-[90vh] z-50 bg-white rounded-2xl border border-marca shadow-2xl flex flex-col overflow-hidden print:hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8DDD2] bg-gradient-to-r from-amber-50/50 to-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-marca bg-gradient-to-r from-amber-50/50 to-white">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-amber-100/80 border border-amber-200/60 flex items-center justify-center text-amber-600">
                   <QrCode size={18} strokeWidth={1.5} />
@@ -321,7 +321,7 @@ export default function ModalConfigurarMesas({
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setCantidad(Math.max(1, cantidad - 1))}
-                    className="w-10 h-10 rounded-xl border border-[#E8DDD2] bg-[#FAF7F2] flex items-center justify-center text-[#3D2B1F] text-lg font-semibold hover:border-amber-300 transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-xl border border-marca bg-[#FAF7F2] flex items-center justify-center text-[#3D2B1F] text-lg font-semibold hover:border-amber-300 transition-colors cursor-pointer"
                     aria-label="Disminuir cantidad de mesas"
                   >
                     <Minus size={16} />
@@ -339,11 +339,11 @@ export default function ModalConfigurarMesas({
                         ),
                       )
                     }
-                    className="w-20 h-10 text-center text-xl font-bold text-[#3D2B1F] border border-[#E8DDD2] rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300"
+                    className="w-20 h-10 text-center text-xl font-bold text-[#3D2B1F] border border-marca rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300"
                   />
                   <button
                     onClick={() => setCantidad(Math.min(50, cantidad + 1))}
-                    className="w-10 h-10 rounded-xl border border-[#E8DDD2] bg-[#FAF7F2] flex items-center justify-center text-[#3D2B1F] text-lg font-semibold hover:border-amber-300 transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-xl border border-marca bg-[#FAF7F2] flex items-center justify-center text-[#3D2B1F] text-lg font-semibold hover:border-amber-300 transition-colors cursor-pointer"
                     aria-label="Aumentar cantidad de mesas"
                   >
                     <Plus size={16} />
@@ -361,12 +361,12 @@ export default function ModalConfigurarMesas({
                     {mesasPreview.map((num) => (
                       <div
                         key={num}
-                        className="flex flex-col items-center p-3 rounded-xl border border-[#E8DDD2] bg-[#FAF7F2]/50"
+                        className="flex flex-col items-center p-3 rounded-xl border border-marca bg-[#FAF7F2]/50"
                         onContextMenu={(e) => abrirMenuCtx(e, num)}
                         title={urlMesa(num)}
                       >
                         <div
-                          className="w-24 h-24 bg-white rounded-lg border border-[#E8DDD2] flex items-center justify-center mb-2 p-1 cursor-context-menu"
+                          className="w-24 h-24 bg-white rounded-lg border border-marca flex items-center justify-center mb-2 p-1 cursor-context-menu"
                           aria-label={`Código QR de la mesa ${num}`}
                         >
                           <QRCodeSVG value={urlMesa(num)} size={88} level="M" />
@@ -387,11 +387,11 @@ export default function ModalConfigurarMesas({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between px-6 py-4 border-t border-[#E8DDD2] bg-[#FAF7F2]/50">
+            <div className="flex items-center justify-between px-6 py-4 border-t border-marca bg-[#FAF7F2]/50">
               <button
                 onClick={imprimirTodos}
                 disabled={!slug || !comercioId}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-marca bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
               >
                 <Printer size={16} strokeWidth={1.5} />
                 Imprimir todos
@@ -399,7 +399,7 @@ export default function ModalConfigurarMesas({
               <div className="flex items-center gap-2.5">
                 <button
                   onClick={cerrarModal}
-                  className="px-4 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-marca bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] transition-all cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -438,11 +438,11 @@ export default function ModalConfigurarMesas({
           {/* Menú contextual (click derecho) */}
           {menuCtx && (
             <div
-              className="fixed z-[60] w-[260px] bg-white/95 backdrop-blur-sm border border-[#E8DDD2] rounded-2xl shadow-2xl overflow-hidden transition-all duration-150"
+              className="fixed z-[60] w-[260px] bg-white/95 backdrop-blur-sm border border-marca rounded-2xl shadow-2xl overflow-hidden transition-all duration-150"
               style={{ left: menuCtx.x, top: menuCtx.y }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-4 py-3 bg-gradient-to-r from-amber-50/80 to-white border-b border-[#E8DDD2]">
+              <div className="px-4 py-3 bg-gradient-to-r from-amber-50/80 to-white border-b border-marca">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg bg-amber-100 border border-amber-200/60 flex items-center justify-center text-amber-600">
                     <QrCode size={14} strokeWidth={1.5} />
@@ -462,7 +462,7 @@ export default function ModalConfigurarMesas({
                   onClick={() => copiarLink(menuCtx.url)}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#3D2B1F] hover:bg-[#F5F0EB] rounded-xl transition-colors cursor-pointer"
                 >
-                  <span className="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-[#E8DDD2] flex items-center justify-center text-[#8B7A6A]">
+                  <span className="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-marca flex items-center justify-center text-[#8B7A6A]">
                     {copiado ? (
                       <Check size={13} className="text-emerald-600" />
                     ) : (
@@ -478,7 +478,7 @@ export default function ModalConfigurarMesas({
                   }}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#3D2B1F] hover:bg-[#F5F0EB] rounded-xl transition-colors cursor-pointer"
                 >
-                  <span className="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-[#E8DDD2] flex items-center justify-center text-[#8B7A6A] text-xs">🔗</span>
+                  <span className="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-marca flex items-center justify-center text-[#8B7A6A] text-xs">🔗</span>
                   Abrir en nueva pestaña
                 </button>
                 <button
@@ -489,7 +489,7 @@ export default function ModalConfigurarMesas({
                   disabled={!slug}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-[#3D2B1F] hover:bg-[#F5F0EB] rounded-xl disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  <span className="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-[#E8DDD2] flex items-center justify-center text-[#8B7A6A]">
+                  <span className="w-6 h-6 rounded-lg bg-[#FAF7F2] border border-marca flex items-center justify-center text-[#8B7A6A]">
                     <Printer size={13} strokeWidth={1.5} />
                   </span>
                   Imprimir todos

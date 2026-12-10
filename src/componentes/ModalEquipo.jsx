@@ -145,7 +145,7 @@ export default function ModalEquipo({ abierto, comercioId, onCerrar }) {
       disabled={!esDueno || miembro.rol === "dueno"}
       value={miembro.rol}
       onChange={(e) => cambiarRol(miembro, e.target.value)}
-      className="px-2 py-1 rounded-lg border border-[#E8DDD2] bg-white text-xs font-semibold text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+      className="px-2 py-1 rounded-lg border border-marca bg-white text-xs font-semibold text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
     >
       {ROLES_UI.map((r) => (
         <option key={r.value} value={r.value} disabled={r.value === "dueno" && miembro.rol === "dueno"}>
@@ -172,9 +172,9 @@ export default function ModalEquipo({ abierto, comercioId, onCerrar }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[560px] md:max-h-[85vh] z-50 bg-white rounded-2xl border border-[#E8DDD2] shadow-2xl flex flex-col overflow-hidden"
+            className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[560px] md:max-h-[85vh] z-50 bg-white rounded-2xl border border-marca shadow-2xl flex flex-col overflow-hidden"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8DDD2] bg-gradient-to-r from-amber-50/50 to-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-marca bg-gradient-to-r from-amber-50/50 to-white">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100/80 border border-amber-200/60 flex items-center justify-center text-amber-600">
                   <Users size={20} strokeWidth={1.5} />
@@ -194,7 +194,7 @@ export default function ModalEquipo({ abierto, comercioId, onCerrar }) {
 
             <div className="flex-1 overflow-y-auto p-6 space-y-5">
               {esDueno && (
-                <form onSubmit={crearMiembro} className="rounded-xl border border-[#E8DDD2] bg-[#FAF7F2]/60 p-4 space-y-3">
+                <form onSubmit={crearMiembro} className="rounded-xl border border-marca bg-[#FAF7F2]/60 p-4 space-y-3">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#3D2B1F]">
                     <UserPlus size={16} strokeWidth={1.5} className="text-amber-600" />
                     Agregar miembro
@@ -206,7 +206,7 @@ export default function ModalEquipo({ abierto, comercioId, onCerrar }) {
                       onChange={(e) => setNombre(e.target.value)}
                       placeholder="Nombre"
                       required
-                      className="px-3 py-2 rounded-xl border border-[#E8DDD2] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                      className="px-3 py-2 rounded-xl border border-marca bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                     />
                     <input
                       type="email"
@@ -214,14 +214,14 @@ export default function ModalEquipo({ abierto, comercioId, onCerrar }) {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email"
                       required
-                      className="px-3 py-2 rounded-xl border border-[#E8DDD2] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                      className="px-3 py-2 rounded-xl border border-marca bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                     />
                   </div>
                   <div className="flex items-center gap-2">
                     <select
                       value={rolNuevo}
                       onChange={(e) => setRolNuevo(e.target.value)}
-                      className="px-3 py-2 rounded-xl border border-[#E8DDD2] bg-white text-sm text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200 cursor-pointer"
+                      className="px-3 py-2 rounded-xl border border-marca bg-white text-sm text-[#3D2B1F] focus:outline-none focus:ring-2 focus:ring-amber-200 cursor-pointer"
                     >
                       {ROLES_UI.map((r) => (
                         <option key={r.value} value={r.value}>{r.label}</option>
@@ -268,11 +268,11 @@ export default function ModalEquipo({ abierto, comercioId, onCerrar }) {
                   {equipo.map((m) => (
                     <div
                       key={m.id}
-                      className={`flex items-center gap-3 rounded-xl border border-[#E8DDD2] bg-white p-3 ${
+                      className={`flex items-center gap-3 rounded-xl border border-marca bg-white p-3 ${
                         m.activo === false ? "opacity-50" : ""
                       }`}
                     >
-                      <div className="w-9 h-9 rounded-full bg-[#F5F0EB] border border-[#E8DDD2] flex items-center justify-center text-sm font-bold text-[#8B7A6A]">
+                      <div className="w-9 h-9 rounded-full bg-[#F5F0EB] border border-marca flex items-center justify-center text-sm font-bold text-[#8B7A6A]">
                         {(m.nombre || m.email || "?").slice(0, 1).toUpperCase()}
                       </div>
                       <div className="flex-1 min-w-0">

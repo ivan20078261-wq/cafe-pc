@@ -65,7 +65,7 @@ export default function SubirImagen({
         type="button"
         disabled={subiendo}
         onClick={() => inputRef.current?.click()}
-        className={`w-full p-4 rounded-xl border-2 border-dashed border-[#E8DDD2] flex flex-col items-center gap-2 transition-all cursor-pointer ${
+        className={`w-full p-4 rounded-xl border-2 border-dashed border-marca flex flex-col items-center gap-2 transition-all cursor-pointer ${
           subiendo ? "opacity-60 cursor-not-allowed" : "hover:border-amber-300 hover:bg-[#F5F0EB]"
         }`}
       >

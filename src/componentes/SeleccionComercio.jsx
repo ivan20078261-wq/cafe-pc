@@ -14,7 +14,7 @@ function TarjetaComercio({ comercio, seleccionado, onClick }) {
       className={`relative w-full p-5 rounded-2xl border-2 transition-all ${
         seleccionado
           ? 'border-amber-400 bg-amber-50/50 shadow-lg shadow-amber-100/50'
-          : 'border-[#E8DDD2] bg-white hover:border-[#DCCFC0] hover:shadow-md'
+          : 'border-marca bg-white hover:border-[#DCCFC0] hover:shadow-md'
       }`}
       style={{ borderColor: seleccionado ? comercio.color_primario : undefined }}
     >
@@ -143,7 +143,7 @@ export default function SeleccionComercio() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-sm bg-white rounded-2xl border border-[#E8DDD2] shadow-xl p-8 text-center"
+          className="w-full max-w-sm bg-white rounded-2xl border border-marca shadow-xl p-8 text-center"
         >
           <div className="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center text-white" style={{ backgroundColor: '#C4A882' }}>
             <Building2 size={24} strokeWidth={1.5} />
@@ -246,7 +246,7 @@ export default function SeleccionComercio() {
             {mostrarCrear ? (
               <form
                 onSubmit={crearComercio}
-                className="bg-white rounded-2xl border border-[#E8DDD2] shadow-xl p-6 space-y-4"
+                className="bg-white rounded-2xl border border-marca shadow-xl p-6 space-y-4"
               >
                 <h2 className="font-bold text-[#3D2B1F] flex items-center gap-2">
                   <Plus size={18} strokeWidth={1.5} className="text-amber-600" />
@@ -258,14 +258,14 @@ export default function SeleccionComercio() {
                   onChange={(e) => setNuevoNombre(e.target.value)}
                   placeholder="Nombre del comercio (ej: Café Central)"
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                  className="w-full px-4 py-3 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                 />
                 <div className="flex items-center gap-3 text-sm text-[#8B7A6A]">
                   <input
                     type="color"
                     value={nuevoColor}
                     onChange={(e) => setNuevoColor(e.target.value)}
-                    className="w-10 h-10 rounded-lg border border-[#E8DDD2] cursor-pointer"
+                    className="w-10 h-10 rounded-lg border border-marca cursor-pointer"
                   />
                   Color de marca
                 </div>
@@ -274,7 +274,7 @@ export default function SeleccionComercio() {
                   <button
                     type="button"
                     onClick={() => setMostrarCrear(false)}
-                    className="px-4 py-2.5 rounded-xl border border-[#E8DDD2] text-sm text-[#8B7A6A] cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl border border-marca text-sm text-[#8B7A6A] cursor-pointer"
                   >
                     Volver
                   </button>

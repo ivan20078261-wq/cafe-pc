@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Package, Trash2, Sparkles } from "lucide-react";
 import { supabase } from "../supabase";
@@ -117,7 +117,7 @@ function ProductoCard({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="p-4 rounded-xl border border-[#E8DDD2] bg-[#FAF7F2]/50 space-y-3"
+        className="p-4 rounded-xl border border-marca bg-[#FAF7F2]/50 space-y-3"
       >
         <div className="grid grid-cols-2 gap-3">
           <input
@@ -127,7 +127,7 @@ function ProductoCard({
               setFormData((prev) => ({ ...prev, nombre: e.target.value }))
             }
             placeholder="Nombre"
-            className="px-3 py-2 rounded-lg border border-[#E8DDD2] text-sm"
+            className="px-3 py-2 rounded-lg border border-marca text-sm"
           />
           <input
             type="text"
@@ -136,7 +136,7 @@ function ProductoCard({
               setFormData((prev) => ({ ...prev, categoria: e.target.value }))
             }
             placeholder="Categoría"
-            className="px-3 py-2 rounded-lg border border-[#E8DDD2] text-sm"
+            className="px-3 py-2 rounded-lg border border-marca text-sm"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -150,7 +150,7 @@ function ProductoCard({
               }))
             }
             placeholder="Precio"
-            className="px-3 py-2 rounded-lg border border-[#E8DDD2] text-sm"
+            className="px-3 py-2 rounded-lg border border-marca text-sm"
           />
           <input
             type="text"
@@ -159,7 +159,7 @@ function ProductoCard({
               setFormData((prev) => ({ ...prev, descripcion: e.target.value }))
             }
             placeholder="Descripción"
-            className="px-3 py-2 rounded-lg border border-[#E8DDD2] text-sm"
+            className="px-3 py-2 rounded-lg border border-marca text-sm"
           />
         </div>
 
@@ -180,13 +180,13 @@ function ProductoCard({
               {todosModificadores.map((mod) => (
                 <label
                   key={mod.id}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#E8DDD2] cursor-pointer hover:border-amber-300 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-marca cursor-pointer hover:border-amber-300 transition-colors"
                 >
                   <input
                     type="checkbox"
                     checked={asignados.includes(mod.id)}
                     onChange={() => toggleModificador(mod.id)}
-                    className="w-4 h-4 rounded border-[#E8DDD2] text-amber-600 focus:ring-amber-200"
+                    className="w-4 h-4 rounded border-marca text-amber-600 focus:ring-amber-200"
                   />
                   <div className="flex items-center gap-2 min-w-0">
                     <Sparkles size={12} className="text-amber-400 shrink-0" />
@@ -210,7 +210,7 @@ function ProductoCard({
             onChange={(e) =>
               setFormData((prev) => ({ ...prev, disponible: e.target.checked }))
             }
-            className="w-4 h-4 rounded border-[#E8DDD2] text-amber-600 focus:ring-amber-200"
+            className="w-4 h-4 rounded border-marca text-amber-600 focus:ring-amber-200"
           />
           <span className="text-sm text-[#3D2B1F] font-medium">Disponible</span>
         </label>
@@ -226,7 +226,7 @@ function ProductoCard({
               setEditando(false);
               cargarModificadores();
             }}
-            className="px-3 py-2 border border-[#E8DDD2] rounded-lg text-sm hover:bg-[#F5F0EB] cursor-pointer"
+            className="px-3 py-2 border border-marca rounded-lg text-sm hover:bg-[#F5F0EB] cursor-pointer"
           >
             Cancelar
           </button>
@@ -238,7 +238,7 @@ function ProductoCard({
   return (
     <motion.div
       whileHover={{ scale: 1.01 }}
-      className="p-4 rounded-xl border border-[#E8DDD2] bg-white hover:shadow-md transition-shadow cursor-pointer"
+      className="p-4 rounded-xl border border-marca bg-white hover:shadow-md transition-shadow cursor-pointer"
       onClick={() => setEditando(true)}
     >
       <div className="flex justify-between items-start mb-2">
@@ -302,6 +302,20 @@ export default function ModalGestionarProductos({
     imagen_url: "",
   });
   const [archivoPendiente, setArchivoPendiente] = useState(null);
+  const [guardando, setGuardando] = useState(false);
+  const [errorCreacion, setErrorCreacion] = useState("");
+  const enviandoRef = useRef(false);
+
+  const nombre = nuevoProducto.nombre.trim();
+  const precioBase = Number(nuevoProducto.precio_base);
+  const categoria = nuevoProducto.categoria;
+  const mensajesValidacion = [
+    !nombre && "Falta el nombre.",
+    !categoria && "Falta la categoría.",
+    (!Number.isFinite(precioBase) || precioBase <= 0) &&
+      "El precio debe ser un número mayor que 0.",
+  ].filter(Boolean);
+  const formValido = mensajesValidacion.length === 0;
 
   useEffect(() => {
     if (!abierto || !comercioId) return;
@@ -328,71 +342,97 @@ export default function ModalGestionarProductos({
     cargar();
   }, [abierto, comercioId]);
 
-  const handleCrearProducto = async () => {
-    if (
-      !nuevoProducto.nombre ||
-      nuevoProducto.precio_base <= 0 ||
-      !nuevoProducto.categoria
-    ) {
+  const handleCrearProducto = async (e) => {
+    e?.preventDefault();
+
+    // Bloqueo síncrono: evita varios inserts antes de que React vuelva a renderizar.
+    if (enviandoRef.current) return;
+
+    if (!formValido) {
+      setErrorCreacion(mensajesValidacion.join(" "));
       return;
     }
+
+    if (!comercioId) {
+      setErrorCreacion("No se encontró el comercio.");
+      return;
+    }
+
+    const productoNuevo = {
+      nombre,
+      precio_base: precioBase,
+      categoria,
+      descripcion: nuevoProducto.descripcion,
+      imagen_url: nuevoProducto.imagen_url || null,
+      comercio_id: comercioId,
+    };
+    const archivo = archivoPendiente;
+
+    enviandoRef.current = true;
+    setGuardando(true);
+    setErrorCreacion("");
 
     try {
       const { data, error } = await supabase
         .from("productos")
-        .insert({
-          nombre: nuevoProducto.nombre,
-          precio_base: nuevoProducto.precio_base,
-          categoria: nuevoProducto.categoria,
-          descripcion: nuevoProducto.descripcion,
-          imagen_url: nuevoProducto.imagen_url || null,
-          comercio_id: comercioId,
-        })
+        .insert(productoNuevo)
         .select();
 
-      if (error) {
-        console.error("Error creando producto:", error);
-      } else {
-        const creado = data[0];
+      if (error) throw error;
 
-        if (archivoPendiente) {
-          try {
-            const ext = archivoPendiente.name.split(".").pop();
-            const filePath = `${creado.id}/${Date.now()}.${ext}`;
-            const { error: uploadError } = await supabase.storage
-              .from("productos")
-              .upload(filePath, archivoPendiente, { upsert: true });
-
-            if (uploadError) throw uploadError;
-
-            const { data: publicUrl } = supabase.storage
-              .from("productos")
-              .getPublicUrl(filePath);
-
-            const { error: updateError } = await supabase
-              .from("productos")
-              .update({ imagen_url: publicUrl.publicUrl })
-              .eq("id", creado.id);
-
-            if (updateError) throw updateError;
-          } catch (e) {
-            console.error("Error al subir imagen:", e);
-            alert("La imagen no se pudo subir. Verificá que el bucket 'productos' exista en Supabase Storage.");
-          }
-        }
-
-        setArchivoPendiente(null);
-        setProductos((prev) => [...prev, creado]);
-        setNuevoProducto({
-          nombre: "",
-          precio_base: 0,
-          categoria: "",
-          descripcion: "",
-          imagen_url: "",
-        });
+      const creado = data?.[0];
+      if (!creado?.id) {
+        throw new Error("Supabase no devolvió el producto creado.");
       }
+
+      let productoAgregado = creado;
+
+      if (archivo) {
+        try {
+          const ext = archivo.name.split(".").pop();
+          const filePath = `${creado.id}/${Date.now()}.${ext}`;
+          const { error: uploadError } = await supabase.storage
+            .from("productos")
+            .upload(filePath, archivo, { upsert: true });
+
+          if (uploadError) throw uploadError;
+
+          const { data: publicUrl } = supabase.storage
+            .from("productos")
+            .getPublicUrl(filePath);
+
+          const { error: updateError } = await supabase
+            .from("productos")
+            .update({ imagen_url: publicUrl.publicUrl })
+            .eq("id", creado.id);
+
+          if (updateError) throw updateError;
+          productoAgregado = { ...creado, imagen_url: publicUrl.publicUrl };
+        } catch (e) {
+          console.error("Error al subir imagen:", e);
+          setErrorCreacion(
+            "El producto se agregó, pero la imagen no se pudo subir. Verificá que el bucket 'productos' exista en Supabase Storage.",
+          );
+        }
+      }
+
+      setArchivoPendiente(null);
+      setProductos((prev) => [...prev, productoAgregado]);
+      setNuevoProducto({
+        nombre: "",
+        precio_base: 0,
+        categoria: "",
+        descripcion: "",
+        imagen_url: "",
+      });
     } catch (error) {
-      console.error("Error:", error);
+      console.error("Error creando producto:", error);
+      setErrorCreacion(
+        error?.message || "No se pudo agregar el producto. Revisá tu conexión e intentá nuevamente.",
+      );
+    } finally {
+      enviandoRef.current = false;
+      setGuardando(false);
     }
   };
 
@@ -426,9 +466,9 @@ export default function ModalGestionarProductos({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[800px] md:max-h-[90vh] z-50 bg-white rounded-2xl border border-[#E8DDD2] shadow-2xl flex flex-col overflow-hidden"
+              className="fixed inset-4 md:inset-auto md:top-[5%] md:left-1/2 md:-translate-x-1/2 md:w-[800px] md:max-h-[90vh] z-50 bg-white rounded-2xl border border-marca shadow-2xl flex flex-col overflow-hidden"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8DDD2] bg-gradient-to-r from-amber-50/50 to-white">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-marca bg-gradient-to-r from-amber-50/50 to-white">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-amber-100/80 border border-amber-200/60 flex items-center justify-center text-amber-600">
                     <Package size={18} strokeWidth={1.5} />
@@ -457,7 +497,7 @@ export default function ModalGestionarProductos({
                       }))
                     }
                     placeholder="Nombre del producto"
-                    className="px-3 py-2 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                    className="px-3 py-2 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                   />
                   <select
                     value={nuevoProducto.categoria}
@@ -467,7 +507,7 @@ export default function ModalGestionarProductos({
                         categoria: e.target.value,
                       }))
                     }
-                    className="px-3 py-2 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 bg-white appearance-none cursor-pointer"
+                    className="px-3 py-2 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 bg-white appearance-none cursor-pointer"
                   >
                     <option value="">Seleccionar categoría...</option>
                     {CATEGORIAS.map((cat) => (
@@ -486,7 +526,7 @@ export default function ModalGestionarProductos({
                       }))
                     }
                     placeholder="Precio"
-                    className="px-3 py-2 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                    className="px-3 py-2 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                   />
                   <input
                     type="text"
@@ -498,7 +538,7 @@ export default function ModalGestionarProductos({
                       }))
                     }
                     placeholder="Descripción (opcional)"
-                    className="px-3 py-2 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+                    className="px-3 py-2 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
                   />
                 </div>
 
@@ -512,20 +552,43 @@ export default function ModalGestionarProductos({
                 />
 
                 <button
+                  type="button"
                   onClick={handleCrearProducto}
-                  disabled={
-                    !nuevoProducto.nombre ||
-                    !nuevoProducto.precio_base ||
-                    !nuevoProducto.categoria
-                  }
-                  className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 disabled:from-[#E8DDD2] disabled:to-[#E8DDD2] disabled:text-[#DCCFC0] text-white font-semibold transition-all cursor-pointer disabled:cursor-not-allowed"
+                  disabled={!formValido || guardando}
+                  aria-busy={guardando}
+                  className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 disabled:from-[#E8DDD2] disabled:to-[#E8DDD2] disabled:text-[#DCCFC0] text-white font-semibold transition-all cursor-pointer disabled:cursor-not-allowed active:scale-[0.99]"
                 >
-                  Agregar producto al menú
+                  {guardando ? "Agregando…" : "Agregar producto al menú"}
                 </button>
 
+                {!formValido && !guardando && (
+                  <p className="text-xs text-[#8B7A6A] -mt-3">
+                    {mensajesValidacion.join(" ")}
+                  </p>
+                )}
+
+                {guardando && (
+                  <p
+                    role="status"
+                    className="text-xs font-medium text-amber-700 -mt-3"
+                  >
+                    Guardando producto… no vuelvas a presionar el botón.
+                  </p>
+                )}
+
+                {errorCreacion && (
+                  <p
+                    role="alert"
+                    className="text-xs font-medium text-red-600 -mt-3"
+                  >
+                    {errorCreacion}
+                  </p>
+                )}
+
                 <button
+                  type="button"
                   onClick={() => setShowModales(true)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-[#E8DDD2] text-sm font-semibold text-[#8B7A6A] hover:border-amber-300 hover:text-amber-600 hover:bg-amber-50/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-dashed border-marca text-sm font-semibold text-[#8B7A6A] hover:border-amber-300 hover:text-amber-600 hover:bg-amber-50/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Gestionar modificadores
                 </button>
@@ -556,10 +619,10 @@ export default function ModalGestionarProductos({
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-[#E8DDD2] bg-[#FAF7F2]/50">
+              <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-marca bg-[#FAF7F2]/50">
                 <button
                   onClick={onCerrar}
-                  className="px-4 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-marca bg-white text-[#8B7A6A] text-sm font-semibold hover:text-[#3D2B1F] hover:border-[#DCCFC0] transition-all cursor-pointer"
                 >
                   Cerrar
                 </button>

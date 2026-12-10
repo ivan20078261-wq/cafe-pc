@@ -93,9 +93,9 @@ export default function ModalCobro({ abierto, comercioId, numeroMesa, total, onC
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[440px] z-50 bg-white rounded-2xl border border-[#E8DDD2] shadow-2xl overflow-hidden"
+            className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[440px] z-50 bg-white rounded-2xl border border-marca shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8DDD2] bg-gradient-to-r from-amber-50/50 to-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-marca bg-gradient-to-r from-amber-50/50 to-white">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100/80 border border-amber-200/60 flex items-center justify-center text-amber-600">
                   <Wallet size={20} strokeWidth={1.5} />
@@ -122,7 +122,7 @@ export default function ModalCobro({ abierto, comercioId, numeroMesa, total, onC
                 </div>
               ) : (
                 <>
-                  <div className="rounded-xl border border-[#E8DDD2] bg-[#FAF7F2]/60 p-4 text-center">
+                  <div className="rounded-xl border border-marca bg-[#FAF7F2]/60 p-4 text-center">
                     <p className="text-xs text-[#8B7A6A] uppercase tracking-wider">Total a cobrar</p>
                     <p className="text-3xl font-extrabold text-[#3D2B1F] mt-1">
                       ${Number(total || 0).toLocaleString("es-AR")}
@@ -137,7 +137,7 @@ export default function ModalCobro({ abierto, comercioId, numeroMesa, total, onC
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${
                           metodo === m.value
                             ? "border-amber-400 bg-amber-50/60"
-                            : "border-[#E8DDD2] bg-white hover:bg-[#FAF7F2]"
+                            : "border-marca bg-white hover:bg-[#FAF7F2]"
                         }`}
                       >
                         <input
@@ -153,7 +153,7 @@ export default function ModalCobro({ abierto, comercioId, numeroMesa, total, onC
                         </span>
                       </label>
                     ))}
-                    <div className="flex items-center gap-2 px-4 py-3 rounded-xl border border-dashed border-[#E8DDD2] bg-[#FAF7F2]/40 text-xs text-[#8B7A6A]">
+                    <div className="flex items-center gap-2 px-4 py-3 rounded-xl border border-dashed border-marca bg-[#FAF7F2]/40 text-xs text-[#8B7A6A]">
                       <Dumbbell size={14} className="inline" /> Mercado Pago (pagos por QR) próximamente.
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export default function ModalCobro({ abierto, comercioId, numeroMesa, total, onC
               )}
 
               {historial.length > 0 && (
-                <div className="border-t border-[#E8DDD2] pt-3">
+                <div className="border-t border-marca pt-3">
                   <p className="text-xs font-semibold text-[#8B7A6A] uppercase tracking-wider mb-2">
                     Cobros previos de esta mesa
                   </p>

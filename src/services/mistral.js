@@ -12,6 +12,7 @@ async function chat(messages, options = {}) {
         max_tokens: options.max_tokens ?? 300,
         requireAuth: true,
       },
+      timeout: options.timeout ?? 30000,
     })
 
     if (error) {
@@ -49,7 +50,7 @@ export async function predecirTiempo(productos, totalItems, hora, pedidosActivos
         content: `Pedido: ${lista}. Total items: ${totalItems}. Hora: ${hora}. Pedidos activos: ${pedidosActivos}. ¿Cuántos minutos tarda?`,
       },
     ],
-    { temperature: 0.3, max_tokens: 10 },
+    { temperature: 0.3, max_tokens: 10, timeout: 1500 },
   )
 
   const minutos = parseInt(respuesta, 10)

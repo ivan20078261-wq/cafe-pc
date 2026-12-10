@@ -19,7 +19,7 @@ function StatCard({ icon: Icon, label, value, subtitle, color, delay }) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.3 }}
-      className="bg-white rounded-2xl border border-[#E8DDD2] p-5 flex items-center gap-4"
+      className="bg-white rounded-2xl border border-marca p-5 flex items-center gap-4"
     >
       <div
         className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${color}`}
@@ -458,7 +458,7 @@ export default function Dashboard({ comercioId }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-white rounded-2xl border border-[#E8DDD2] p-5"
+          className="bg-white rounded-2xl border border-marca p-5"
         >
           <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
             <div className="flex items-center gap-2">
@@ -521,7 +521,7 @@ export default function Dashboard({ comercioId }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="bg-white rounded-2xl border border-[#E8DDD2] p-5"
+          className="bg-white rounded-2xl border border-marca p-5"
         >
           <div className="flex items-center gap-2 mb-4">
             <Coffee size={16} className="text-purple-500" />
@@ -552,7 +552,7 @@ export default function Dashboard({ comercioId }) {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.7 }}
-        className="bg-white rounded-2xl border border-[#E8DDD2] p-5"
+        className="bg-white rounded-2xl border border-marca p-5"
       >
         <div className="flex items-center gap-2 mb-4">
           <div className="w-8 h-8 rounded-lg bg-purple-100/80 border border-purple-200/60 flex items-center justify-center text-purple-500">

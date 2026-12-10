@@ -8,7 +8,7 @@ const ESTADOS = {
   preparando: "text-sky-600 bg-sky-50 border-sky-200",
   entregado: "text-emerald-600 bg-emerald-50 border-emerald-200",
   cancelado: "text-red-500 bg-red-50 border-red-200",
-  archivado: "text-[#8B7A6A] bg-[#F5F0EB] border-[#E8DDD2]",
+  archivado: "text-[#8B7A6A] bg-[#F5F0EB] border-marca",
 };
 
 function itemPrecioUnitario(item) {
@@ -66,6 +66,9 @@ export default function HistorialPedidos({ comercioId, comercio }) {
           id: p.id,
           mesa: p.mesas?.numero_mesa ?? "?",
           productos: p.items,
+          esAdicional: p.es_adicional === true,
+          ronda: p.ronda ?? 1,
+          mesaSesionId: p.mesa_sesion_id || null,
           creadoEn: new Date(p.creado_at).getTime(),
         })),
       );
@@ -85,7 +88,7 @@ export default function HistorialPedidos({ comercioId, comercio }) {
         />
       )}
 
-      <div className="flex flex-col md:flex-row md:items-end gap-3 bg-white rounded-2xl border border-[#E8DDD2] p-4">
+      <div className="flex flex-col md:flex-row md:items-end gap-3 bg-white rounded-2xl border border-marca p-4">
         <div className="flex items-center gap-2 text-[#3D2B1F]">
           <History size={18} strokeWidth={1.5} className="text-amber-600" />
           <h2 className="font-bold">Historial de pedidos</h2>
@@ -97,7 +100,7 @@ export default function HistorialPedidos({ comercioId, comercio }) {
               type="date"
               value={desde}
               onChange={(e) => setDesde(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+              className="w-full px-3 py-2 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
             />
           </label>
           <label className="block">
@@ -106,7 +109,7 @@ export default function HistorialPedidos({ comercioId, comercio }) {
               type="date"
               value={hasta}
               onChange={(e) => setHasta(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E8DDD2] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
+              className="w-full px-3 py-2 rounded-xl border border-marca text-sm focus:outline-none focus:ring-2 focus:ring-amber-200"
             />
           </label>
           <label className="block">
@@ -114,7 +117,7 @@ export default function HistorialPedidos({ comercioId, comercio }) {
             <select
               value={estado}
               onChange={(e) => setEstado(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-[#E8DDD2] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl border border-marca bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 cursor-pointer"
             >
               <option value="">Todos</option>
               <option value="pendiente">Pendiente</option>
@@ -157,13 +160,13 @@ export default function HistorialPedidos({ comercioId, comercio }) {
           <Loader2 size={22} className="animate-spin text-amber-500" />
         </div>
       ) : pedidos.length === 0 ? (
-        <div className="text-center py-16 text-[#8B7A6A]/60 text-sm bg-white rounded-2xl border border-[#E8DDD2]">
+        <div className="text-center py-16 text-[#8B7A6A]/60 text-sm bg-white rounded-2xl border border-marca">
           Aún no hay pedidos en este rango. Hacé clic en Buscar.
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {pedidos.map((p) => (
-            <div key={p.id} className="bg-white rounded-2xl border border-[#E8DDD2] p-4 space-y-2">
+            <div key={p.id} className="bg-white rounded-2xl border border-marca p-4 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="w-8 h-8 rounded-lg bg-[#F5F0EB] flex items-center justify-center font-bold text-sm text-[#3D2B1F]">
@@ -176,9 +179,16 @@ export default function HistorialPedidos({ comercioId, comercio }) {
                     </p>
                   </div>
                 </div>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ESTADOS[p.estado] || ESTADOS.archivado}`}>
-                  {p.estado}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  {p.esAdicional && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold border border-amber-300 bg-amber-50 text-amber-800">
+                      ADICIONAL
+                    </span>
+                  )}
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${ESTADOS[p.estado] || ESTADOS.archivado}`}>
+                    {p.estado}
+                  </span>
+                </div>
               </div>
 
               <div className="space-y-1 text-sm text-[#3D2B1F]">
@@ -197,13 +207,13 @@ export default function HistorialPedidos({ comercioId, comercio }) {
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#E8DDD2]">
+              <div className="flex items-center justify-between pt-2 border-t border-marca">
                 <span className="font-bold text-[#3D2B1F]">
                   ${(p.total ?? totalPedido(p)).toLocaleString("es-AR")}
                 </span>
                 <button
                   onClick={() => setImpresion(p)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E8DDD2] text-xs text-[#8B7A6A] hover:bg-[#F5F0EB] cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-marca text-xs text-[#8B7A6A] hover:bg-[#F5F0EB] cursor-pointer"
                 >
                   <Printer size={13} strokeWidth={1.5} />
                   Reimprimir

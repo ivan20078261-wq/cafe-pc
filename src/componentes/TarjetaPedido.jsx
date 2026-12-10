@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "../contexts/AuthContext";
 import {
   Table,
   Timer,
@@ -28,7 +29,7 @@ const UMBRAL_URGENTE = 10 * 60;
 
 const estados = {
   pendiente: {
-    borde: "border-[#E8DDD2]",
+    borde: "border",
     fondo: "bg-white",
     hover: "hover:bg-amber-50/40 hover:border-amber-200/60",
     acento: "text-amber-600",
@@ -105,7 +106,7 @@ function IndicadorClick({ accion }) {
       transition={{ duration: 0.15 }}
       className="absolute inset-0 rounded-2xl flex items-center justify-center bg-black/5 pointer-events-none z-10"
     >
-      <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 shadow-lg border border-[#E8DDD2] text-sm font-semibold text-[#3D2B1F]">
+      <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 shadow-lg border text-sm font-semibold text-[#3D2B1F]" style={{ borderColor: colorMarca }}>
         {accion === "preparando" && (
           <>
             <CookingPot size={16} /> A preparar
@@ -145,8 +146,13 @@ function TarjetaPedido({
     0,
   );
   const esUrgente =
-    !estaPreparando && !estaEntregado && !estaCancelado && tiempoTranscurrido >= UMBRAL_ALERTA;
+    !estaPreparando &&
+    !estaEntregado &&
+    !estaCancelado &&
+    tiempoTranscurrido >= UMBRAL_ALERTA;
   const [feedback, setFeedback] = useState(null);
+  const { usuario } = useAuth();
+  const colorMarca = usuario?.comercios?.color_primario || "#C4A882";
 
   const handleCardClick = (e) => {
     if (e.target.closest("button") || e.target.closest("a")) return;
@@ -205,6 +211,9 @@ function TarjetaPedido({
           ? "border-red-200 bg-red-50/60 hover:bg-red-50/80"
           : `${estilo.borde} ${estilo.fondo} ${estilo.hover}`
       }`}
+      style={{
+        borderColor: pedido.estado === "pendiente" && !esUrgente ? colorMarca : undefined,
+      }}
     >
       <div
         className={`h-1.5 w-full ${esUrgente ? "bg-gradient-to-r from-red-400 via-red-300 to-red-400" : estilo.barra} ${estaPreparando ? "animate-pulse" : ""}`}
@@ -248,6 +257,11 @@ function TarjetaPedido({
                   {badgePendiente} {badgePendiente === 1 ? "item" : "items"}
                 </span>
               </div>
+              {pedido.esAdicional && (
+                <span className="mt-1 inline-flex w-fit rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[9px] font-bold tracking-wider text-amber-800">
+                  ADICIONAL{pedido.ronda > 1 ? ` · RONDA ${pedido.ronda}` : ""}
+                </span>
+              )}
             </div>
           </div>
 
@@ -285,8 +299,12 @@ function TarjetaPedido({
                 className="text-emerald-500"
               />
             )}
-            {estaCancelado && <X size={14} strokeWidth={1.5} className="text-red-500" />}
-            {!estaEntregado && !estaCancelado && <Timer size={14} strokeWidth={1.5} />}
+            {estaCancelado && (
+              <X size={14} strokeWidth={1.5} className="text-red-500" />
+            )}
+            {!estaEntregado && !estaCancelado && (
+              <Timer size={14} strokeWidth={1.5} />
+            )}
             <span className="font-semibold">
               {estaEntregado
                 ? "Listo"
@@ -329,7 +347,11 @@ function TarjetaPedido({
 
         {estaCancelado && pedido.motivoCancelacion && (
           <div className="mt-3 flex items-start gap-2.5 bg-red-50 rounded-xl p-3 border border-red-200/60">
-            <X size={14} strokeWidth={1.5} className="text-red-500 shrink-0 mt-0.5" />
+            <X
+              size={14}
+              strokeWidth={1.5}
+              className="text-red-500 shrink-0 mt-0.5"
+            />
             <p className="text-[#6B5A4A] text-xs leading-relaxed italic font-medium">
               Motivo: {pedido.motivoCancelacion}
             </p>
@@ -342,7 +364,7 @@ function TarjetaPedido({
           onPreparar={() => onPreparar(pedido.id)}
           onEntregar={() => onEntregar(pedido.id)}
           onEliminar={() => onEliminar(pedido.id)}
-          onCancelar={() => onCancelar(pedido.id)}
+          onCancelar={(motivo) => onCancelar(pedido.id, motivo)}
         />
       </div>
     </motion.div>

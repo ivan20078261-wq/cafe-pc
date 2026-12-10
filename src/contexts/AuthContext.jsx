@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
   async function cargarUsuario(sessionUser) {
     const { data } = await supabase
       .from('usuarios')
-      .select('*, comercios(nombre, slug, logo_url)')
+      .select('*, comercios(nombre, slug, logo_url, color_primario)')
       .eq('auth_uid', sessionUser.id)
       .maybeSingle()
 

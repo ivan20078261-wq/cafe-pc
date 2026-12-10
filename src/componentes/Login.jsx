@@ -78,7 +78,7 @@ export default function Login() {
         animate={{ opacity: 1, y: 0 }}
         className="relative w-full max-w-sm"
       >
-        <div className="bg-white rounded-2xl border border-[#E8DDD2] shadow-xl p-8">
+        <div className="bg-white rounded-2xl border border-marca shadow-xl p-8">
           <div className="text-center mb-8">
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 border border-amber-200/60 flex items-center justify-center mx-auto mb-4 shadow-sm">
               <Coffee size={28} strokeWidth={1.5} className="text-amber-700" />
@@ -100,7 +100,7 @@ export default function Login() {
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Tu nombre"
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 placeholder:text-[#DCCFC0]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-marca bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 placeholder:text-[#DCCFC0]"
                   />
                 </div>
                 <div>
@@ -109,7 +109,7 @@ export default function Login() {
                     <select
                       value={comercioId}
                       onChange={(e) => setComercioId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 appearance-none pr-10"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-marca bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 appearance-none pr-10"
                     >
                       <option value="">Soy dueño — crearé mi comercio después</option>
                       {comercios.length > 0 && <option value="" disabled>── Unirme a un comercio existente ──</option>}
@@ -130,7 +130,7 @@ export default function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@email.com"
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 placeholder:text-[#DCCFC0]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-marca bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 placeholder:text-[#DCCFC0]"
               />
             </div>
 
@@ -143,7 +143,7 @@ export default function Login() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DDD2] bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 placeholder:text-[#DCCFC0] pr-10"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-marca bg-white text-[#3D2B1F] text-sm focus:outline-none focus:ring-2 focus:ring-amber-200 focus:border-amber-300 placeholder:text-[#DCCFC0] pr-10"
                 />
                 <button
                   type="button"

@@ -24,7 +24,7 @@ function FiltrosEstado({ filtro, onChange }) {
           {filtro === f.key && (
             <motion.div
               layoutId="fondo-filtro"
-              className="absolute inset-0 bg-white rounded-lg border border-[#E8DDD2] shadow-sm"
+              className="absolute inset-0 bg-white rounded-lg border border-marca shadow-sm"
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             />
           )}

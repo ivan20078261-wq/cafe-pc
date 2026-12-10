@@ -24,7 +24,7 @@ export default function ProtectedRoute({ children }) {
   if (!usuario) {
     return (
       <div className="h-screen flex items-center justify-center bg-gradient-to-br from-[#FAF7F2] via-[#F5F0EB] to-[#F0EAE3] px-4">
-        <div className="bg-white rounded-2xl border border-[#E8DDD2] shadow-xl p-8 max-w-sm text-center">
+        <div className="bg-white rounded-2xl border border-marca shadow-xl p-8 max-w-sm text-center">
           <h2 className="text-lg font-bold text-[#3D2B1F] mb-2">Sin acceso</h2>
           <p className="text-sm text-[#8B7A6A] mb-6">
             Tu usuario no está vinculado a ningún comercio. Contactá al dueño para que te agregue.
