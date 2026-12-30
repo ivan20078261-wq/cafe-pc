@@ -106,7 +106,7 @@ function IndicadorClick({ accion }) {
       transition={{ duration: 0.15 }}
       className="absolute inset-0 rounded-2xl flex items-center justify-center bg-black/5 pointer-events-none z-10"
     >
-      <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 shadow-lg border text-sm font-semibold text-[#3D2B1F]" style={{ borderColor: colorMarca }}>
+      <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/90 shadow-lg border text-sm font-semibold text-[#3D2B1F]" /*style={{ borderColor: color }}*/>
         {accion === "preparando" && (
           <>
             <CookingPot size={16} /> A preparar

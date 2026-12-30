@@ -17,7 +17,6 @@ import ModalGestionarCategorias from './ModalGestionarCategorias'
 import ModalEquipo from './ModalEquipo'
 import ModalConfiguracionComercio from './ModalConfiguracionComercio'
 import ModalLlamadas from './ModalLlamadas'
-const DELAY_ENTREGADO_MS = 8000
 
 export default function AdminPanel() {
   const { comercio_slug } = useParams()
@@ -321,28 +320,7 @@ export default function AdminPanel() {
     return () => clearInterval(id)
   }, [])
 
-  useEffect(() => {
-    const timers = new Map()
-    for (const pedido of pedidos) {
-      if (pedido.estado !== 'entregado') continue
-      const idPedido = pedido.id
-      timers.set(
-        idPedido,
-        setTimeout(() => {
-          setPedidos((prev) => prev.filter((p) => p.id !== idPedido))
-          setTiemposEstimados((prev) => {
-            const next = { ...prev }
-            delete next[idPedido]
-            return next
-          })
-          supabase.from('pedidos').update({ estado: 'archivado' }).eq('id', idPedido)
-        }, DELAY_ENTREGADO_MS),
-      )
-    }
-    return () => {
-      timers.forEach((t) => clearTimeout(t))
-    }
-  }, [pedidos])
+
 
   const tiemposTranscurridos = useMemo(() => {
     const m = {}

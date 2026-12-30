@@ -18,7 +18,9 @@ import {
   LayoutGrid,
   MoreHorizontal,
   X,
+  PhoneCall,
 } from "lucide-react";
+import { colors } from "../services/colors";
 
 function Reloj() {
   const [hora, setHora] = useState(new Date());
@@ -29,17 +31,15 @@ function Reloj() {
   }, []);
 
   return (
-    <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-marca shadow-sm">
+    <div className="flex items-center gap-1.5">
       <Timer size={14} strokeWidth={1.5} className="text-[#8B7A6A]" />
-      <span className="text-[#3D2B1F] text-sm font-semibold tabular-nums">
+      <span className="text-sm font-semibold tabular-nums" style={{color: colors.text.medium}}>
         {hora.toLocaleTimeString("es-AR", {
           hour: "2-digit",
           minute: "2-digit",
         })}
       </span>
-      <span className="hidden lg:inline text-[#8B7A6A] text-xs tabular-nums">
-        {hora.toLocaleTimeString("es-AR", { second: "2-digit" })}
-      </span>
+     
     </div>
   );
 }
@@ -132,15 +132,16 @@ function Encabezado({
   ].filter(Boolean);
 
   return (
-    <header className="relative z-40 flex items-center justify-between gap-3 px-4 py-2.5 border-b border-marca bg-white/80 backdrop-blur-md">
+    <header className="relative z-40 flex items-center justify-between gap-3 px-4 py-2.5 border-b border-marca backdrop-blur-md" style={{backgroundColor:'#FFFDF9'}}>
       {/* Franja de marca */}
-      <div
+    {/*  <div
         className="absolute inset-x-0 top-0 h-[3px] pointer-events-none"
         style={{
           background: `linear-gradient(90deg, ${colorMarca} 0%, ${colorMarca}cc 40%, ${colorMarca}00 100%)`,
           boxShadow: `0 2px 10px ${colorMarca}40`,
         }}
       />
+      */} 
       {/* Marca */}
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 border border-amber-200/60 shrink-0">
@@ -210,6 +211,19 @@ function Encabezado({
             )}
           </div>
         )}
+            {/* Nuevo pedido */}
+        {puedeCrearPedido && (
+          <button
+            onClick={onNuevoPedido}
+            style={{backgroundColor:'#2C1E16'}}
+
+            className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-marca hover:bg-[#F5F0EB] text-[#ffff] hover:text-[#3D2B1F] transition-colors cursor-pointer"
+          >
+            <Plus size={14} strokeWidth={2} />
+            <span className="hidden sm:inline">Nuevo pedido</span>
+          </button>
+        )}
+
 
         {/* Pedidos activos */}
         <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1.5 border border-marca shadow-sm">
@@ -226,30 +240,22 @@ function Encabezado({
           )}
         </div>
 
-        {/* Nuevo pedido */}
-        {puedeCrearPedido && (
-          <button
-            onClick={onNuevoPedido}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer"
-          >
-            <Plus size={14} strokeWidth={2} />
-            <span className="hidden sm:inline">Nuevo</span>
-          </button>
-        )}
-
+    
         {/* Llamadas */}
         <button
           onClick={onAbrirLlamadas}
           className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-marca bg-white hover:bg-[#F5F0EB] text-[#8B7A6A] hover:text-[#3D2B1F] transition-colors cursor-pointer"
           aria-label="Llamadas pendientes"
         >
-          Llamadas
+          <PhoneCall size={14} strokeWidth={2} />
           {llamadasPendientes > 0 && (
             <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
               {llamadasPendientes}
             </span>
           )}
         </button>
+        <Reloj />
+
 
         {/* Menú Más */}
         {itemsMenu.length > 0 && (
@@ -314,7 +320,6 @@ function Encabezado({
           <LogOut size={16} strokeWidth={1.5} />
         </button>
 
-        <Reloj />
       </div>
     </header>
   );
